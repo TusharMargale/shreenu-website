@@ -35,41 +35,9 @@ function PhotoGallery() {
   }
 
   if (photos.length === 0) {
-    // Injecting user's test image so they can see how it looks!
-    const dummyPhotos = [
-      {
-        id: 'test_1',
-        title: 'Tushar ki Test Photo ✨',
-        date: new Date().toISOString(),
-        imageUrl: 'https://res.cloudinary.com/dgmd4qgyc/image/upload/f_auto,q_auto/Tushar_Photo_2_p6hwz6'
-      }
-    ];
-    
     return (
-      <div className="columns-2 md:columns-3 gap-4 space-y-4 px-4 pb-10">
-        {dummyPhotos.map((photo, index) => (
-          <motion.div 
-            key={photo.id}
-            className="break-inside-avoid relative group rounded-2xl overflow-hidden shadow-md border-4 border-white dark:border-slate-700 glass"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-          >
-            <img 
-              src={photo.imageUrl} 
-              alt={photo.title} 
-              className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" 
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-              <h4 className="text-white font-bold text-sm md:text-base drop-shadow-md truncate">{photo.title}</h4>
-              <p className="text-white/80 text-xs mt-1">
-                {new Date(photo.date).toLocaleDateString()}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+      <div className="text-center py-10 glass rounded-3xl max-w-lg mx-auto border-dashed border-2 border-fairyPink-300">
+        <p className="text-slate-500 dark:text-slate-400 font-medium">No magical photos uploaded yet! Add some precious memories from the Admin panel. 📸</p>
       </div>
     );
   }

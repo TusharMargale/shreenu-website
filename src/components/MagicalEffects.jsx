@@ -5,11 +5,35 @@ function MagicalEffects() {
   const starId = useRef(0);
   const chimeAudio = useRef(null);
 
-  useEffect(() => {
-    // A soft, sparkly chime sound
-    chimeAudio.current = new Audio('https://cdn.pixabay.com/download/audio/2022/03/15/audio_73229b9f93.mp3?filename=magic-chime-01-105125.mp3');
-    chimeAudio.current.volume = 0.2; // Keep it subtle
+  const playMagicalChime = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+      const now = ctx.currentTime;
+      // Gentle sparkly pentatonic chime notes
+      const notes = [1318.51, 1661.22, 1975.53, 2637.02];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.05);
+        gain.gain.setValueAtTime(0.04, now + i * 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.05 + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.05);
+        osc.stop(now + i * 0.05 + 0.4);
+      });
+    } catch {
+      // Audio context might be restricted before interaction
+    }
+  };
 
+  useEffect(() => {
     const handleMouseMove = (e) => {
       // Don't spawn on every single pixel to save performance
       if (Math.random() > 0.8) { // Spawn rate
@@ -31,10 +55,7 @@ function MagicalEffects() {
     };
 
     const handleClick = () => {
-      if (chimeAudio.current) {
-        chimeAudio.current.currentTime = 0;
-        chimeAudio.current.play().catch(e => console.log("Audio play prevented by browser:", e));
-      }
+      playMagicalChime();
     };
 
     window.addEventListener('mousemove', handleMouseMove);
