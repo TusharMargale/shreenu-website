@@ -26,8 +26,8 @@ function PublicWebsite() {
         {/* Welcome Section */}
         <section className="text-center space-y-8">
           <WelcomeHeader />
-          <LiveAgeCounter dob="2019-09-02" />
-          <BirthdayCountdown dob="2019-09-02" />
+          <LiveAgeCounter dob="2019-09-02T18:27:00" />
+          <BirthdayCountdown dob="2019-09-02T18:27:00" />
         </section>
 
         {/* Family Tree */}

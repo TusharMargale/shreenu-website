@@ -10,22 +10,36 @@ function LiveAgeCounter({ dob }) {
       const birthDate = new Date(dob);
       const now = new Date();
 
-      const years = differenceInYears(now, birthDate);
-      const dateAfterYears = new Date(birthDate.setFullYear(birthDate.getFullYear() + years));
+      let temp = new Date(birthDate.getTime());
       
-      const months = differenceInMonths(now, dateAfterYears);
-      const dateAfterMonths = new Date(dateAfterYears.setMonth(dateAfterYears.getMonth() + months));
+      let years = now.getFullYear() - temp.getFullYear();
+      temp.setFullYear(temp.getFullYear() + years);
+      if (temp > now) {
+        years--;
+        temp = new Date(birthDate.getTime());
+        temp.setFullYear(birthDate.getFullYear() + years);
+      }
       
-      const days = differenceInDays(now, dateAfterMonths);
-      const dateAfterDays = new Date(dateAfterMonths.setDate(dateAfterMonths.getDate() + days));
+      let months = (now.getFullYear() - temp.getFullYear()) * 12 + (now.getMonth() - temp.getMonth());
+      temp.setMonth(temp.getMonth() + months);
+      if (temp > now) {
+        months--;
+        temp = new Date(birthDate.getTime());
+        temp.setFullYear(birthDate.getFullYear() + years);
+        temp.setMonth(birthDate.getMonth() + months);
+      }
       
-      const hours = differenceInHours(now, dateAfterDays);
-      const dateAfterHours = new Date(dateAfterDays.setHours(dateAfterDays.getHours() + hours));
+      let diffMs = now.getTime() - temp.getTime();
+      let days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      diffMs -= days * (1000 * 60 * 60 * 24);
       
-      const minutes = differenceInMinutes(now, dateAfterHours);
-      const dateAfterMinutes = new Date(dateAfterHours.setMinutes(dateAfterHours.getMinutes() + minutes));
+      let hours = Math.floor(diffMs / (1000 * 60 * 60));
+      diffMs -= hours * (1000 * 60 * 60);
       
-      const seconds = differenceInSeconds(now, dateAfterMinutes);
+      let minutes = Math.floor(diffMs / (1000 * 60));
+      diffMs -= minutes * (1000 * 60);
+      
+      let seconds = Math.floor(diffMs / 1000);
 
       setAgeInfo({ years, months, days, hours, minutes, seconds });
     };
