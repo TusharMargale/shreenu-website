@@ -6,9 +6,36 @@ function FamilyTree() {
   const [selectedMember, setSelectedMember] = useState(null);
 
   const familyMembers = [
-    { name: 'Papa (Pradeep)', emoji: '👨🏻', color: 'bg-fairyBlue-200 dark:bg-fairyBlue-800', text: 'text-fairyBlue-600 dark:text-fairyBlue-300', delay: 0.2, message: "Papa's little princess! Loves Shreenu to the moon and back. 🌙✨" },
-    { name: 'Mummy (Swati)', emoji: '👩🏻', color: 'bg-fairyPink-200 dark:bg-fairyPink-800', text: 'text-fairyPink-600 dark:text-fairyPink-300', delay: 0.4, message: "Mummy's heartbeat! The most beautiful magic in her life. 💖🦋" },
-    { name: 'Bhai (Dyanash)', emoji: '👦🏻', color: 'bg-fairyYellow-200 dark:bg-fairyYellow-800', text: 'text-fairyYellow-600 dark:text-fairyYellow-300', delay: 0.6, message: "Best friends forever! Partners in crime and all things fun. 🎮🌟" }
+    { 
+      name: 'Papa (Pradeep)', 
+      image: '/papa.png',
+      objectPosition: 'object-[center_20%]',
+      emoji: '👨🏻', 
+      color: 'bg-fairyBlue-200 dark:bg-fairyBlue-800', 
+      text: 'text-fairyBlue-600 dark:text-fairyBlue-300', 
+      delay: 0.2, 
+      message: "Papa's little princess! Loves Shreenu to the moon and back. 🌙✨" 
+    },
+    { 
+      name: 'Mummy (Swati)', 
+      image: '/mummy.png',
+      objectPosition: 'object-[center_22%]',
+      emoji: '👩🏻', 
+      color: 'bg-fairyPink-200 dark:bg-fairyPink-800', 
+      text: 'text-fairyPink-600 dark:text-fairyPink-300', 
+      delay: 0.4, 
+      message: "Mummy's heartbeat! The most beautiful magic in her life. 💖🦋" 
+    },
+    { 
+      name: 'Brother (Dnyanash)', 
+      image: '/brother.jpeg',
+      objectPosition: 'object-[center_20%]',
+      emoji: '👦🏻', 
+      color: 'bg-fairyYellow-200 dark:bg-fairyYellow-800', 
+      text: 'text-fairyYellow-600 dark:text-fairyYellow-300', 
+      delay: 0.6, 
+      message: "Best friends forever! Partners in crime and all things fun. 🎮🌟" 
+    }
   ];
 
   return (
@@ -49,8 +76,16 @@ function FamilyTree() {
             transition={{ delay: member.delay, type: 'spring' }}
             onClick={() => setSelectedMember(member)}
           >
-            <div className={`w-20 h-20 sm:w-28 sm:h-28 rounded-full border-4 border-white dark:border-slate-700 shadow-lg flex items-center justify-center text-4xl sm:text-5xl ${member.color} glass hover:scale-110 transition-transform cursor-pointer relative`}>
-              {member.emoji}
+            <div className={`w-20 h-20 sm:w-28 sm:h-28 rounded-full border-4 border-white dark:border-slate-700 shadow-lg flex items-center justify-center text-4xl sm:text-5xl ${member.color} glass hover:scale-110 transition-transform cursor-pointer relative overflow-hidden`}>
+              {member.image ? (
+                <img 
+                  src={member.image} 
+                  alt={member.name} 
+                  className={`w-full h-full object-cover ${member.objectPosition}`} 
+                />
+              ) : (
+                member.emoji
+              )}
             </div>
             <span className={`mt-3 font-bold text-sm sm:text-base ${member.text} bg-white/80 dark:bg-slate-800/80 px-3 py-1 rounded-full shadow-sm backdrop-blur-sm text-center`}>
               {member.name}
@@ -83,8 +118,16 @@ function FamilyTree() {
                 <X size={20} />
               </button>
               
-              <div className={`w-32 h-32 mx-auto rounded-full border-4 border-white dark:border-slate-700 shadow-lg flex items-center justify-center text-6xl ${selectedMember.color} mb-6`}>
-                {selectedMember.emoji}
+              <div className={`w-32 h-32 mx-auto rounded-full border-4 border-white dark:border-slate-700 shadow-lg flex items-center justify-center text-6xl ${selectedMember.color} mb-6 overflow-hidden`}>
+                {selectedMember.image ? (
+                  <img 
+                    src={selectedMember.image} 
+                    alt={selectedMember.name} 
+                    className={`w-full h-full object-cover ${selectedMember.objectPosition}`} 
+                  />
+                ) : (
+                  selectedMember.emoji
+                )}
               </div>
               
               <h3 className={`text-2xl font-bold mb-3 ${selectedMember.text}`}>
